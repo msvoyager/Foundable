@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foundable | Sign Up</title>
+</head>
+<body>
+    <div class="logo">
+        <div class="logoBox">
+            <img src="images/school.svg" class="logoIcon">
+        </div>
+        <div class="logotext">
+            <span class="found">Found</span><span class="able">able</span>
+        </div>
+    </div>
+    <div class="container">
+     <form class="formDetails" onsubmit="checkPassword()">
+        <h1>Create your Foundable account</h1>
+        <p class="para">Register with your name, student ID, email<br> and 
+            phone number to report or claim items.</p>
+
+        <!--Name-->
+        <label>Full Name</label>
+        <div class="input-data">
+            <img src="images/person.svg" width="20" height="20" class="icon">
+            <input type="text" id="fname" placeholder="E.G. :A.B.C.Perera" required> 
+        </div>
+
+        <!--Student id-->
+        <label>Student ID</label>
+        <div class="input-data">
+            <img src="images/description.svg" width="20" height="20" class="icon">
+            <input type="text" id="sId" placeholder="E.G. : SC/2023/1042" required>
+        </div>
+
+        <!--email-->
+        <label>Student Email address</label>
+        <div class="input-data">
+            <img src="images/mail.svg" width="20" height="20" class="icon">
+            <input type="email" id="email" placeholder="name@university.edu">
+        </div>
+
+        <!--phone no-->
+        <label>Phone Number</label>
+        <div class="input-data">
+            <img src="images/call.svg" width="20" height="20" class="icon">
+            <input type="text" id="pno" placeholder="077-XX XX XXX">
+        </div>
+
+        <!--enter password-->
+        <label>Password</label>
+        <div class="input-data">
+            <img src="images/lock.svg" width="20" height="20" class="icon">
+            <input type="password" id="pwd1" placeholder="Create a password">
+            <img src="images/eyeOpen.svg" width="20" height="20" id="eye1" class="eyeIcon" onclick="passwordCheck1()">
+        
+        </div>
+
+        <!--confirm password-->
+        <label>Confirm Password</label>
+        <div class="input-data">
+            <img src="images/lock.svg" width="20" height="20" class="icon">
+            <input type="password" id="pwd2" placeholder="Confirm password">
+            <img src="images/eyeOpen.svg" width="20" height="20" id="eye2" class="eyeIcon" onclick="passwordCheck2()">
+           
+        </div>
+        
+        <!--create account button-->
+    <button type="submit" class="createBtn">
+        <b>Create Account</b>
+    </button>
+    <p class="signIn">Already have an account?
+        <a href="#">Sign in</a>
+    </p>
+    </form>
+    </div>
+
+</body>
+</html>
