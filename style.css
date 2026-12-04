@@ -1,0 +1,163 @@
+
+header{
+     display: flex;
+   flex-direction: row;
+   width: 5000px;
+   height: 200px;
+   background-color: #ffffff;
+}
+
+
+.logo{
+    width: 120px;
+    height: 120px;
+    transform: translate(250px,80px);
+    border-radius: 20px;
+}
+.header1{
+    font-size: 80px;
+    transform: translate(300px,45px);
+    font-family: regulary;
+}
+.navbar{
+    font-size: 60px;
+    transform: translate(1400px,110px);
+     margin-right: 100px;
+     text-decoration: none;
+     color: #666666;
+    
+}
+.loginbtn{
+   transform: translate(2500px,60px); 
+   width: 500px;
+   font-size: 50px;
+   border-radius: 100px;
+   height: 150px;
+   color: aliceblue;
+   background-color: black;
+}
+.reachsection{
+    background-color: ghostwhite;
+    width: 5000px;
+    height: 2500px;
+}
+.reachus{
+   
+    font-size: 150px;
+    transform: translate(1950px,200px);
+}
+.reachusp{
+    font-size: 80px;
+    transform: translate(0px,250px);
+    text-align: center;
+    color: #666666;
+}
+.form1{
+    background-color: #ffffff;
+    width: 2000px;
+    height: 1450px;
+     transform: translate(1450px,300px);
+   border-radius: 50px;
+   
+   
+}
+.username2{
+    font-size: 50px;
+    transform: translate(180px,120px);
+    width: 780px;
+    height: 100px;
+    border-radius: 15px;
+    
+}
+.username1{
+    font-size: 60px;
+    transform: translate(180px,150px);
+}
+.email1{
+    font-size: 60px;
+    transform: translate(1020px,-145px);
+}
+.email2{
+    font-size: 50px;
+    text-align: left;
+    transform: translate(1000px,-180px);
+    width: 820px;
+    height: 100px;
+    border-radius: 15px;
+}
+.message1{
+    font-size: 60px;
+    transform: translate(180px,-150px);
+
+}
+.message2{
+    font-size: 50px;
+    transform: translate(180px,-150px);
+    width: 1650px;
+    height: 400px;
+    border-radius: 15px;
+    text-align: center;
+
+}
+.send{
+   transform: translate(150px,-50px); 
+   width: 500px;
+   font-size: 50px;
+   border-radius: 100px;
+   height: 150px;
+   color: aliceblue;
+   background-color: black;
+}
+footer{
+     display: flex;
+   flex-direction: row;
+   width: 5000px;
+   height: 1000px;
+   background-color: #ffffff;
+   transform: translate(0px,500px); 
+}
+.description{
+    font-size: 60px;
+    transform: translate(-200px,220px);
+    color: #666666;
+
+}
+.navbar2{
+    font-size: 60px;
+    transform: translate(-1500px,550px);
+     margin-right: 100px;
+     text-decoration: none;
+     color: #000000;
+}
+.subscribe{
+     font-size: 80px;
+    transform: translate(20px,45px);
+    font-family: regulary;
+    font-weight: bold;
+}
+.description2{
+    font-size: 60px;
+    transform: translate(10px,12px);
+    color: #666666;
+
+
+}
+.subs{
+    font-size: 50px;
+    transform: translate(10px,30px);
+    width: 1000px;
+    height: 100px;
+    border-radius: 15px;
+    text-align: center;
+    text-align: left;
+}
+.subscribe-button{
+     transform: translate(1050px,-80px); 
+   width: 470px;
+   font-size: 50px;
+   border-radius: 20px;
+   height: 110px;
+   color: aliceblue;
+   background-color: black;
+
+}
