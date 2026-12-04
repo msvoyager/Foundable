@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Foundable | Sign Up</title>
+    <link rel="stylesheet" href="signup.css">
 </head>
 <body>
     <div class="logo">
@@ -13,6 +14,10 @@
         <div class="logotext">
             <span class="found">Found</span><span class="able">able</span>
         </div>
+    </div>
+    <div>
+        <!--Add home page link here-->
+        <a href="#" class="backHome">&larr; Back to home</a>
     </div>
     <div class="container">
      <form class="formDetails" onsubmit="checkPassword()">
@@ -65,16 +70,59 @@
             <img src="images/eyeOpen.svg" width="20" height="20" id="eye2" class="eyeIcon" onclick="passwordCheck2()">
            
         </div>
-        
-        <!--create account button-->
+
+    <!--create account button-->
     <button type="submit" class="createBtn">
         <b>Create Account</b>
     </button>
     <p class="signIn">Already have an account?
+        <!--Add sign in page link here-->
         <a href="#">Sign in</a>
     </p>
     </form>
     </div>
+
+    <script>
+        function passwordCheck1() {
+            let password = document.getElementById("pwd1");
+            let eye = document.getElementById("eye1");
+
+            if(password.type === "password"){
+                password.type = "text";
+                eye.src = "images/eyeClosed.svg";
+            }
+            else{
+                password.type = "password";
+                eye.src = "images/eyeOpen.svg";
+            }
+        }
+        function passwordCheck2() {
+            let password = document.getElementById("pwd2");
+            let eye = document.getElementById("eye2");
+
+            if(password.type === "password"){
+                password.type = "text";
+                eye.src = "images/eyeClosed.svg";
+            }
+            else{
+                password.type = "password";
+                eye.src = "images/eyeOpen.svg";
+            }
+        }
+
+        function checkPassword() {
+            let pwd1 = document.getElementById("pwd1").value;
+            let pwd2 = document.getElementById("pwd2").value;
+
+            if(pwd1 !== pwd2) {
+                alert("Passwords do not match!");
+                return false;
+            }
+            return true;
+        }
+    
+    </script>
+
 
 </body>
 </html>

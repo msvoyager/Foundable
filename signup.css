@@ -1,0 +1,162 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin-top: 0;
+    background-color: #f7f7f7; 
+}
+/*logo*/
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 20px;
+    padding-left: 20px;
+}
+
+.logoIcon {
+    object-fit: contain;
+    width: 30px;
+    height: 30px;
+}
+
+.logoBox {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    background-color: #000;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+
+}
+
+.logoText {
+    display: inline-block;
+    gap: 0;
+}
+
+.found {
+    color: black;
+    font-size: 20px;
+    font-weight: bold;
+    
+}
+
+.able {
+    color: orangered;
+    font-size: 20px;
+    font-weight: bold;
+}
+/*back to home page*/
+.backHome {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+    font-weight: 500;
+}
+.backHome:hover {
+    color: #000;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.formDetails {
+    border: 1px solid #e5e5e5;
+    padding: 30px 35px;
+    width: 600px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+h1 {
+    text-align: center;
+}
+
+.para {
+    text-align: center;
+    color: gray;
+    line-height: 1.5;
+    margin-bottom: 28px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 9px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.input-data {
+    position: relative;
+    display: flex;
+}
+
+.input-data input {
+    width: 100%;
+    height: 40px;
+    cursor: pointer;
+    padding-left: 33px;
+}
+
+.input-data span {
+    position: absolute;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.eyeIcon {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      color: #666;
+    }
+
+.eyeIcon:hover {
+      color: #000;
+    }
+
+.createBtn {
+    width: 100%;
+    padding: 15px;
+    background-color: black;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+.signIn {
+    text-align: center;
+    color: gray;
+    margin-top: 28px;
+    font-size: 14px;
+}
+
+.icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    filter: grayscale(100%);
+    opacity: 0.6;
+}
