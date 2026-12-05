@@ -108,6 +108,87 @@
             </div>
         </div>
     </footer>
+ <script>
+        let allItems = [];
+        let activeFilter = 'all';
+
+        function esc(text) {
+            const div = document.createElement('div');
+            div.textContent = text ?? '';
+            return div.innerHTML;
+        }
+
+        function renderItems() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const grid = document.getElementById('itemsGrid');
+
+            const filtered = allItems.filter(item => {
+                const matchType = activeFilter === 'all' || item.type === activeFilter;
+                const matchText = !query ||
+                    item.title.toLowerCase().includes(query) ||
+                    item.location.toLowerCase().includes(query) ||
+                    item.item_code.toLowerCase().includes(query);
+                return matchType && matchText;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<p class="items-status">No items match your search.</p>';
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => {
+                const isFound = item.type === 'found';
+                const label = isFound ? 'Found' : 'Lost';
+                const imgSrc = item.image ? esc(item.image) : 'https://placehold.co/400x200/e5e5e5/999?text=No+Image';
+
+                return `
+                    <div class="item-card">
+                        <div class="item-card-image">
+                            <img src="${imgSrc}" alt="${esc(item.title)}">
+                            <span class="item-code-badge">Item code: ${esc(item.item_code)}</span>
+                        </div>
+                        <div class="item-card-body">
+                            <h3>${esc(item.title)}</h3>
+                            <div class="item-meta">
+                                ${label} location: <span>${esc(item.location)}</span><br>
+                                ${label} date: <span>${esc(item.date)}</span><br>
+                                ${label} time: <span>${esc(item.time || 'N/A')}</span>
+                            </div>
+                            <p class="item-desc">${esc(item.description)}</p>
+                            <button type="button" class="btn-claim ${isFound ? 'btn-claim-dark' : 'btn-claim-outline'}">
+                                ${isFound ? 'Claim' : 'Found'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Filter pills
+        document.querySelectorAll('.filter-tabs button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelector('.filter-tabs button.active').classList.remove('active');
+                btn.classList.add('active');
+                activeFilter = btn.dataset.filter;
+                renderItems();
+            });
+        });
+
+        // Live search
+        document.getElementById('searchInput').addEventListener('input', renderItems);
+
+        // Fetch items from PHP
+        fetch('get_items.php')
+            .then(res => res.json())
+            .then(data => {
+                allItems = data;
+                renderItems();
+            })
+            .catch(() => {
+                document.getElementById('itemsGrid').innerHTML =
+                    '<p class="items-status">Unable to load items.</p>';
+            });
+    </script>
 
    
 
