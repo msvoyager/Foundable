@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foundable — University Lost &amp; Found</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="navbar-brand">Found<span class="brand-accent">able</span></a>
+
+        <ul class="navbar-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="report.html">Report</a></li>
+            <li><a href="claim.html">Claim item</a></li>
+            <li><a href="about.html">About us</a></li>
+        </ul>
+
+        <a href="contact.html" class="btn-contact">
+            Contact <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <h1>Lost something /<br>Found something.</h1>
+                <p>Use Foundable to find your valuables across campus, log misplaced items, and reunite belongings with fellow students.</p>
+                <div class="hero-actions">
+                    <a href="report.html" class="btn-pill btn-pill-dark">Report lost item</a>
+                    <a href="report.html" class="btn-pill btn-pill-outline">Report found item</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-placeholder">
+                    <img src="/img/hero-image.png" alt="" srcset="">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search & Filter -->
+    <div class="search-filter-bar">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search by item, location, or code (e.g. F005)...">
+            <button type="button" onclick="renderItems()" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <div class="filter-tabs">
+            <button type="button" class="active" data-filter="all">All items</button>
+            <button type="button" data-filter="found">Found items</button>
+            <button type="button" data-filter="lost">Lost items</button>
+        </div>
+    </div>
+
+    <!-- Items Grid -->
+    <section class="items-section">
+        <div class="items-grid" id="itemsGrid">
+            <p class="items-status">Loading items...</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-left">
+                    <div class="footer-brand">
+                        <div class="logo">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <span>Foundable</span>
+                    </div>
+                    <p>Helping students across the university find and return their lost valuables quickly.</p>
+                    <ul class="footer-nav">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="report.html">Report</a></li>
+                        <li><a href="claim.html">Claim item</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-right">
+                    <h4>Subscribe to our community</h4>
+                    <p>Receive daily campus alerts to help others find their lost items quickly.</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Enter your university email">
+                        <button type="submit" class="btn-subscribe">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Copyright 2026 Foundable · University Lost &amp; Found. All rights reserved.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-solid fa-globe"></i></a>
+                    <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="#"><i class="fa-solid fa-comment"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+   
+
+</body>
+</html>
