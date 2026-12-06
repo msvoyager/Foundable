@@ -20,7 +20,7 @@
 }
 
 body {
-    font-family: 'Inter', -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: 'Inter',sans-serif;
     background-color: var(--canvas-soft);
     color: var(--ink);
 }

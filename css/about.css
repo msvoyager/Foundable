@@ -1,0 +1,234 @@
+.about {
+    position: relative;
+    background-image: url("foundableimg.png");
+    background-position: center;
+    background-size: cover;
+    text-align: left;
+    padding: 70px 20px;
+    color: rgb(33, 33, 33);
+}
+
+.about::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("cov.png");
+    background-position: center;
+    background-size: cover;
+    filter: blur(5px);
+    z-index: -1;
+}
+
+.about h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+
+    font-size: 200px;
+}
+
+.content {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+
+    padding: 50px 30px;
+}
+
+.card1 {
+    background-color: #000000;
+    padding: 30px;
+    width: 30%;
+    border: 2px solid #D4A72C;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(11, 31, 58, 0.15);
+}
+
+.card1 h2 {
+    color: #D4A72C;
+    margin-bottom: 15px;
+}
+
+.card1 {
+    transition: 0.3s;
+}
+
+.card1:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(11, 31, 58, 0.25);
+}
+
+.card1 {
+    line-height: 1.7;
+    color: #F4F7FB;
+    font-style: italic;
+}
+
+.massage {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+
+    padding: 30px;
+}
+
+.card2 {
+    transition: 0.3s;
+}
+
+.card2:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(11, 31, 58, 0.20);
+}
+
+.card2 {
+    background-color: #FFFFFF;
+    padding: 30px;
+    width: 100%;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(3, 3, 57, 0.08);
+}
+
+.card2 img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: auto;
+    display: block;
+    border: 4px solid #e8eef8;
+}
+
+.card2 h2 {
+    text-decoration: underline;
+    text-decoration-color: #D4A72C;
+    text-decoration-thickness: 3px;
+    color: #000000;
+    margin-bottom: 15px;
+}
+
+.card2 p {
+    line-height: 1.7;
+    color: #344256;
+    font-weight: 400;
+}
+
+
+.facilities {
+    padding: 60px 30px 70px;
+    background-color: #F4F7FB;
+    text-align: center;
+}
+
+.facilities h1 {
+    font-size: 36px;
+    color: #000000;
+    margin-bottom: 40px;
+    display: inline-block;
+    text-decoration: underline;
+    text-decoration-color: #D4A72C;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
+}
+
+.facility-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.facility-card {
+    background-color: #FFFFFF;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(3, 3, 57, 0.08);
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.facility-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(11, 31, 58, 0.20);
+}
+
+.facility-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 3px solid #D4A72C;
+}
+
+.facility-card h2 {
+    font-size: 22px;
+    color: #000000;
+    margin: 20px 25px 10px;
+}
+
+.facility-card p {
+    line-height: 1.7;
+    color: #344256;
+    margin: 0 25px 20px;
+}
+
+
+
+.facility-card details {
+    margin: 0 25px 25px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 15px;
+}
+
+.facility-card summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #D4A72C;
+    list-style: none;
+    transition: color 0.2s;
+}
+
+.facility-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.facility-card summary::after {
+    content: " ▾";
+}
+
+.facility-card details[open] summary::after {
+    content: " ▴";
+}
+
+.facility-card summary:hover {
+    color: #000000;
+}
+
+
+
+@media (max-width: 900px) {
+    .facility-container {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+
+    .content,
+    .massage {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card1 {
+        width: 100%;
+        max-width: 500px;
+    }
+}
