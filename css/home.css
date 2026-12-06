@@ -1,0 +1,625 @@
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+.hero {
+    background: var(--surface);
+    border-bottom: 1px solid var(--hairline);
+}
+
+.hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 64px 40px;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 520px;
+}
+
+.hero-content h1 {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 64px;
+    letter-spacing: -2.125px;
+    color: var(--ink);
+    margin-bottom: 16px;
+}
+
+.hero-content p {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    color: var(--ink-muted);
+    margin-bottom: 28px;
+    max-width: 380px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-pill {
+    display: inline-block;
+    padding: 12px 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: var(--rounded-full);
+    cursor: pointer;
+    transition: all 100ms ease-out;
+}
+
+.btn-pill-dark {
+    background: var(--primary);
+    color: var(--on-primary);
+    border: 1px solid var(--primary);
+}
+
+.btn-pill-dark:hover {
+    background: var(--primary-active);
+}
+
+.btn-pill-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--hairline);
+}
+
+.btn-pill-outline:hover {
+    border-color: var(--ink);
+}
+
+.hero-image {
+    width: 440px;
+    height: 440px;
+    border-radius: var(--rounded-xl);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* placeholder if no image */
+.hero-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px;
+    border-color: #FF8D28;
+
+}
+
+/* search bar and filters */
+.search-filter-bar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 40px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--rounded-xs);
+    padding: 10px 14px;
+    gap: 10px;
+    flex: 1;
+    max-width: 480px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    width: 100%;
+}
+
+.search-box input::placeholder {
+    color: var(--ink-faint);
+}
+
+.search-box button {
+    background: none;
+    border: none;
+    color: var(--ink-muted);
+    font-size: 15px;
+    cursor: pointer;
+    padding: 2px;
+}
+
+.filter-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-tabs button {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border: 1px solid var(--hairline);
+    border-radius: var(--rounded-full);
+    background: var(--surface);
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: all 100ms ease-out;
+}
+
+.filter-tabs button.active {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-color: var(--primary);
+}
+
+.filter-tabs button:hover:not(.active) {
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+/* items grid section */
+
+.items-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 40px 64px;
+}
+
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* ── Item Card ── */
+.item-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--rounded-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.item-card:hover {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.item-card-image {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    background: var(--canvas-soft);
+    overflow: hidden;
+}
+
+.item-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.item-code-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--secondary);
+    color: var(--on-primary);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.125px;
+    padding: 4px 10px;
+    border-radius: var(--rounded-full);
+}
+
+.item-card-body {
+    padding: 16px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.item-card-body h3 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 22px;
+    letter-spacing: -0.25px;
+    color: var(--ink);
+    margin-bottom: 8px;
+}
+
+.item-meta {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 19px;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+}
+
+.item-meta span {
+    color: var(--ink-secondary);
+    font-weight: 500;
+}
+
+.item-desc {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: var(--ink-secondary);
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.btn-claim {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: center;
+    border-radius: var(--rounded-md);
+    cursor: pointer;
+    transition: all 100ms ease-out;
+}
+
+.btn-claim-dark {
+    background: var(--primary);
+    color: var(--on-primary);
+    border: 1px solid var(--primary);
+}
+
+.btn-claim-dark:hover {
+    background: var(--primary-active);
+}
+
+.btn-claim-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--hairline);
+}
+
+.btn-claim-outline:hover {
+    border-color: var(--ink);
+}
+
+.items-status {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 48px 16px;
+    color: var(--ink-muted);
+    font-size: 15px;
+    line-height: 22px;
+}
+
+.items-status a {
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+@media (max-width: 1079px) {
+    .items-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+        line-height: 44px;
+        letter-spacing: -1px;
+    }
+
+    .hero-image {
+        width: 280px;
+        height: 280px;
+    }
+}
+
+@media (max-width: 767px) {
+
+
+    .hero-inner {
+        flex-direction: column;
+        padding: 40px 16px;
+        text-align: center;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+        line-height: 36px;
+        letter-spacing: -1px;
+    }
+
+    .hero-content p {
+        max-width: 100%;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-image {
+        width: 100%;
+        max-width: 320px;
+        height: 280px;
+    }
+
+    .search-filter-bar {
+        padding: 24px 16px 0;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box {
+        max-width: 100%;
+    }
+
+    .filter-tabs {
+        align-self: flex-start;
+    }
+
+    .items-section {
+        padding: 24px 16px 48px;
+    }
+
+    .items-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+
+    .btn-claim,
+    .btn-pill {
+        min-height: 44px;
+    }
+
+    .claim-modal-form,
+    .claim-success-view {
+        padding: 20px;
+    }
+
+    .btn-modal {
+        min-height: 44px;
+    }
+}
+
+/* ── Claim Modal Dialog ── */
+dialog.claim-modal {
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--hairline);
+    border-radius: var(--rounded-lg);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+    font-family: 'Inter', -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+dialog.claim-modal:modal {
+    overscroll-behavior: contain;
+}
+
+dialog.claim-modal::backdrop {
+    background: rgba(17, 17, 17, 0.45);
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    dialog.claim-modal[open] {
+        animation: claim-modal-enter 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    @keyframes claim-modal-enter {
+        from {
+            opacity: 0;
+            transform: translateY(6px) scale(0.99);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+}
+
+.claim-modal-form {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.claim-modal-form[hidden],
+.claim-success-view[hidden] {
+    display: none;
+}
+
+.claim-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.claim-field label {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--ink);
+}
+
+.claim-field input,
+.claim-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--rounded-xs);
+    transition: border-color 100ms ease-out;
+}
+
+.claim-field input[readonly] {
+    cursor: default;
+}
+
+.claim-field input::placeholder,
+.claim-field textarea::placeholder {
+    color: var(--ink-faint);
+}
+
+.claim-field input:focus,
+.claim-field textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.claim-field input:focus-visible,
+.claim-field textarea:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+    border-color: var(--primary);
+}
+
+.claim-field textarea {
+    min-height: 92px;
+    resize: vertical;
+}
+
+.claim-form-status {
+    padding: 10px 12px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink);
+    background: var(--canvas-soft);
+    border: 1px solid var(--hairline);
+    border-radius: var(--rounded-xs);
+}
+
+.claim-form-status:empty {
+    display: none;
+}
+
+.claim-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 16px;
+    margin-top: 4px;
+    border-top: 1px solid var(--hairline);
+}
+
+.btn-modal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 22px;
+    min-height: 40px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    border-radius: var(--rounded-full);
+    cursor: pointer;
+    transition: background 100ms ease-out, border-color 100ms ease-out, opacity 100ms ease-out;
+}
+
+.btn-modal:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.btn-modal-cancel {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--hairline);
+}
+
+.btn-modal-cancel:hover {
+    border-color: var(--ink);
+}
+
+.btn-modal-submit {
+    background: var(--primary);
+    color: var(--on-primary);
+    border: 1px solid var(--primary);
+}
+
+.btn-modal-submit:hover:not(:disabled) {
+    background: var(--primary-active);
+}
+
+.btn-modal-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.claim-success-view {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.claim-success-view h2 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+    letter-spacing: -0.125px;
+    color: var(--ink);
+}
+
+.claim-success-view p {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink-muted);
+}
+
+.claim-success-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 16px;
+    margin-top: 4px;
+    border-top: 1px solid var(--hairline);
+}
