@@ -1,5 +1,7 @@
 /* ── Reset ── */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -182,6 +184,7 @@
     border-color: var(--ink);
     color: var(--ink);
 }
+
 /* items grid section */
 
 .items-section {
@@ -208,7 +211,7 @@
 }
 
 .item-card:hover {
-    box-shadow: 0 1px 2px rgba(0,0,0,0.03), 0 4px 16px rgba(0,0,0,0.04);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 16px rgba(0, 0, 0, 0.04);
 }
 
 .item-card-image {
@@ -343,7 +346,7 @@
 }
 
 @media (max-width: 767px) {
-    
+
 
     .hero-inner {
         flex-direction: column;
@@ -397,10 +400,226 @@
         grid-template-columns: 1fr;
     }
 
-   
+
 
     .btn-claim,
     .btn-pill {
         min-height: 44px;
     }
+
+    .claim-modal-form,
+    .claim-success-view {
+        padding: 20px;
+    }
+
+    .btn-modal {
+        min-height: 44px;
+    }
+}
+
+/* ── Claim Modal Dialog ── */
+dialog.claim-modal {
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--hairline);
+    border-radius: var(--rounded-lg);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+    font-family: 'Inter', -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+dialog.claim-modal:modal {
+    overscroll-behavior: contain;
+}
+
+dialog.claim-modal::backdrop {
+    background: rgba(17, 17, 17, 0.45);
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    dialog.claim-modal[open] {
+        animation: claim-modal-enter 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    @keyframes claim-modal-enter {
+        from {
+            opacity: 0;
+            transform: translateY(6px) scale(0.99);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+}
+
+.claim-modal-form {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.claim-modal-form[hidden],
+.claim-success-view[hidden] {
+    display: none;
+}
+
+.claim-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.claim-field label {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--ink);
+}
+
+.claim-field input,
+.claim-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--rounded-xs);
+    transition: border-color 100ms ease-out;
+}
+
+.claim-field input[readonly] {
+    cursor: default;
+}
+
+.claim-field input::placeholder,
+.claim-field textarea::placeholder {
+    color: var(--ink-faint);
+}
+
+.claim-field input:focus,
+.claim-field textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.claim-field input:focus-visible,
+.claim-field textarea:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+    border-color: var(--primary);
+}
+
+.claim-field textarea {
+    min-height: 92px;
+    resize: vertical;
+}
+
+.claim-form-status {
+    padding: 10px 12px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink);
+    background: var(--canvas-soft);
+    border: 1px solid var(--hairline);
+    border-radius: var(--rounded-xs);
+}
+
+.claim-form-status:empty {
+    display: none;
+}
+
+.claim-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 16px;
+    margin-top: 4px;
+    border-top: 1px solid var(--hairline);
+}
+
+.btn-modal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 22px;
+    min-height: 40px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    border-radius: var(--rounded-full);
+    cursor: pointer;
+    transition: background 100ms ease-out, border-color 100ms ease-out, opacity 100ms ease-out;
+}
+
+.btn-modal:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.btn-modal-cancel {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--hairline);
+}
+
+.btn-modal-cancel:hover {
+    border-color: var(--ink);
+}
+
+.btn-modal-submit {
+    background: var(--primary);
+    color: var(--on-primary);
+    border: 1px solid var(--primary);
+}
+
+.btn-modal-submit:hover:not(:disabled) {
+    background: var(--primary-active);
+}
+
+.btn-modal-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.claim-success-view {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.claim-success-view h2 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+    letter-spacing: -0.125px;
+    color: var(--ink);
+}
+
+.claim-success-view p {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink-muted);
+}
+
+.claim-success-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 16px;
+    margin-top: 4px;
+    border-top: 1px solid var(--hairline);
 }
