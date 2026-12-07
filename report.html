@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foundable — Report Item</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/report-lost.css">
+    <link rel="stylesheet" href="css/common.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="navbar-brand">Found<span class="brand-accent">able</span></a>
+
+        <ul class="navbar-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="report.html" class="active">Report</a></li>
+            <li><a href="about.html">About us</a></li>
+        </ul>
+
+        <a href="contact_us.html" class="btn-contact">
+            Contact <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </nav>
+
+    <main class="page">
+        <div class="page-container">
+
+            <div class="page-header">
+                <div class="page-icon">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                </div>
+                <h1>Report about a lost or found item</h1>
+                <p>Share clear details and a photo so students can help return your item or you can find your lost item.
+                </p>
+            </div>
+
+            <div class="form-card">
+                <div id="account_error" class="alert-error" hidden>
+                    You need to create an account first before reporting an item.
+                    <a href="signup.html">Create an account</a>
+                </div>
+                <form action="report.php" method="POST" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="student_id">Student ID</label>
+                        <input type="text" id="student_id" name="student_id" placeholder="e.g. SC/2023/15900" required>
+                    </div>
+                    <!-- Item Name -->
+                    <div class="form-group">
+                        <label for="item_name">Item name</label>
+                        <input type="text" id="item_name" name="item_name"
+                            placeholder="e.g. Black insulated water bottle or leather wallet" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="report_type">Report type</label>
+                        <select name="report_type" id="report_type">
+                            <option value="lost">lost item</option>
+                            <option value="found">found item</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="location">Last seen location / found location</label>
+                        <input type="text" id="location" name="location"
+                            placeholder="e.g. Science Canteen, Main Library 2nd Floor" required>
+                    </div>
+
+                    <!-- Date / Time -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="time">Approximate time</label>
+                            <input type="text" id="time" name="time" placeholder="e.g. around 2pm" required>
+                        </div>
+                    </div>
+
+                    <!--Contact -->
+                    <div class="form-group">
+                        <label for="description">Description &amp; contact details</label>
+                        <input type="text" id="description" name="description"
+                            placeholder="Distinguishing marks and your university email" required>
+                    </div>
+
+
+                    <input type="file" id="item_image" name="item_image" class="file-input" accept="image/*">
+                    <button type="button" class="btn-attach" onclick="document.getElementById('item_image').click()">
+                        <i class="fa-solid fa-image"></i>
+                        Attach an image of the item
+                    </button>
+                    <div id="image_preview" class="image-preview" hidden>
+                        <img id="preview_img" src="" alt="Selected item preview">
+                        <div class="image-preview-meta">
+                            <span id="preview_name"></span>
+                            <button type="button" class="btn-remove-image" id="remove_image">Remove</button>
+                        </div>
+                    </div>
+
+
+                    <div class="form-actions">
+                        <a href="index.html" class="btn-cancel">Cancel</a>
+                        <button type="submit" class="btn-submit">Submit report</button>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-left">
+                    <div class="footer-brand">
+                        <div class="logo">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <span>Foundable</span>
+                    </div>
+                    <p>Helping students across the university find and return their lost valuables quickly.</p>
+                    <ul class="footer-nav">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="report.html">Report</a></li>
+                        <li><a href="claim.html">Claim item</a></li>
+                        <li><a href="contact_us.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-right">
+                    <h4>Subscribe to our community</h4>
+                    <p>Receive daily campus alerts to help others find their lost items quickly.</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Enter your university email">
+                        <button type="submit" class="btn-subscribe">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Copyright 2026 Foundable · University Lost &amp; Found. All rights reserved.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-solid fa-globe"></i></a>
+                    <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="#"><i class="fa-solid fa-comment"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="js/preview.js"></script>
+    <script>
+        if (new URLSearchParams(window.location.search).get('error') === 'no_account') {
+            document.getElementById('account_error').hidden = false;
+        }
+    </script>
+</body>
+
+</html>

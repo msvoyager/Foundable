@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foundable - Sign In</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/signin.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><span>🎓</span> Foundable</div>
+        <a href="index.html">&larr; Back to Home</a>
+    </header>
+
+    <main>
+        <div class="login-box">
+            <h1>Sign in to Foundable</h1>
+            <p class="description">Sign in with your student ID and password to report or claim items.</p>
+
+            <form action="signin.php" method="POST">
+                <label for="student-id">Student ID</label>
+                <input type="text" id="student-id" name="student_id"
+                       placeholder="e.g. SC/CS/2025/15044" required>
+
+                <div class="password-label">
+                    <label for="password">Password</label>
+                    <a href="forgot-password.html">Forgot password?</a>
+                </div>
+
+                <div class="password-box">
+                    <input type="password" id="password" name="password"
+                           placeholder="Enter your password" required>
+                    <button type="button" class="show-password" onclick="showPassword()" aria-label="Show or hide password">&#128065;&#65038;</button>
+                </div>
+
+                <button type="submit" class="signin-button">Sign in</button>
+            </form>
+
+            <p class="register">New to Foundable? <a href="signup.html">Create an account</a></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>University of Ruhuna Computer Science Community</p>
+    </footer>
+
+    <script>
+        function showPassword() {
+            var password = document.getElementById("password");
+            if (password.type === "password") {
+                password.type = "text";
+            } else {
+                password.type = "password";
+            }
+        }
+    </script>
+</body>
+</html>

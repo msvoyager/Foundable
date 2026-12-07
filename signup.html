@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/signup.css">
+</head>
+
+<body>
+    <div class="logo">
+        <div class="logotext">
+            <span class="found">Found</span><span class="able">able</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <form class="formDetails" action="signup.php" method="POST">
+            <h1>Create your Foundable account</h1>
+            <p class="para">Register with your name, student ID, email<br> and
+                phone number to report or claim items.</p>
+
+            <!--Student id-->
+            <label>Student ID</label>
+            <div class="input-data">
+                <img src="images/description.svg" width="20" height="20" class="icon">
+                <input type="text" id="sId" name="student_id" placeholder="E.G. : SC/2023/1042" required>
+            </div>
+
+            <!--email-->
+            <label>Student Email address</label>
+            <div class="input-data">
+                <img src="images/mail.svg" width="20" height="20" class="icon">
+                <input type="email" id="email" name="student_email" placeholder="name@university.edu">
+            </div>
+
+            <!--phone no-->
+            <label>Phone Number</label>
+            <div class="input-data">
+                <img src="images/call.svg" width="20" height="20" class="icon">
+                <input type="text" id="pno" name="phone" placeholder="077-XX XX XXX">
+            </div>
+
+            <!--enter password-->
+            <label>Password</label>
+            <div class="input-data">
+                <img src="images/lock.svg" width="20" height="20" class="icon">
+                <input type="password" id="pwd1" name="password" placeholder="Create a password">
+                <img src="images/eyeOpen.svg" width="20" height="20" id="eye1" class="eyeIcon"
+                    onclick="passwordCheck1()">
+
+            </div>
+
+            <!--confirm password-->
+            <label>Confirm Password</label>
+            <div class="input-data">
+                <img src="images/lock.svg" width="20" height="20" class="icon">
+                <input type="password" id="pwd2" placeholder="Confirm the password">
+                <img src="images/eyeOpen.svg" width="20" height="20" id="eye2" class="eyeIcon"
+                    onclick="passwordCheck2()">
+
+            </div>
+
+            <!--create account button-->
+            <button type="submit" class="createBtn">
+                <b>Create Account</b>
+            </button>
+            <p class="signIn">Already have an account?
+                <a href="#">Sign in</a>
+            </p>
+        </form>
+    </div>
+
+
+    <script>
+        function passwordCheck1() {
+            let password = document.getElementById("pwd1");
+            let eye = document.getElementById("eye1");
+
+            if (password.type === "password") {
+                password.type = "text";
+                eye.src = "images/eyeClosed.svg";
+            }
+            else {
+                password.type = "password";
+                eye.src = "images/eyeOpen.svg";
+            }
+        }
+        function passwordCheck2() {
+            let password = document.getElementById("pwd2");
+            let eye = document.getElementById("eye2");
+
+            if (password.type === "password") {
+                password.type = "text";
+                eye.src = "images/eyeClosed.svg";
+            }
+            else {
+                password.type = "password";
+                eye.src = "images/eyeOpen.svg";
+            }
+        }
+
+        function checkPassword() {
+            let pwd1 = document.getElementById("pwd1").value;
+            let pwd2 = document.getElementById("pwd2").value;
+
+            if (pwd1 !== pwd2) {
+                alert("Passwords do not match!");
+                return false;
+            }
+            return true;
+        }
+
+    </script>
+
+</body>
+
+</html>

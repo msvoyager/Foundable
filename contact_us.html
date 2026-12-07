@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foundable — Contact Us</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="css/common.css">
+  
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="navbar-brand">Found<span class="brand-accent">able</span></a>
+
+        <ul class="navbar-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="report.html">Report</a></li>
+            <li><a href="about.html">About us</a></li>
+        </ul>
+
+        <a href="contact_us.html" class="btn-contact">
+            Contact <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </nav>
+
+    <main class="reachsection">
+        <h1 class="reachus">Reach out to us</h1>
+        <p class="reachusp">Let's connect and help the student community. If you have any requests or questions about a
+            lost item, send us a message.</p>
+
+        <div class="form1" >
+            <form id="contact-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="username" class="username1">Your name</label>
+                        <input type="text" id="username" class="username2" name="username" placeholder="Enter your name"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="email1">Email</label>
+                        <input type="email" id="email" class="email2" name="email" placeholder="Enter your email"
+                            required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message" class="message1">Message</label>
+                    <textarea id="message" class="message2" name="message" rows="5" placeholder="Enter your message"
+                        required></textarea>
+                </div>
+                <button type="submit" class="send">Send message <i class="fa-solid fa-arrow-right"></i></button>
+                <p id="form-status"></p>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-left">
+                    <div class="footer-brand">
+                        <div class="logo">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <span>Foundable</span>
+                    </div>
+                    <p>Helping students across the university find and return their lost valuables quickly.</p>
+                    <ul class="footer-nav">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="report.html">Report</a></li>
+                        <li><a href="claim.html">Claim item</a></li>
+                        <li><a href="contact_us.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-right">
+                    <h4>Subscribe to our community</h4>
+                    <p>Receive daily campus alerts to help others find their lost items quickly.</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Enter your university email">
+                        <button type="submit" class="btn-subscribe">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Copyright 2026 Foundable · University Lost &amp; Found. All rights reserved.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-solid fa-globe"></i></a>
+                    <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="#"><i class="fa-solid fa-comment"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="js/email_send.js"></script>
+</body>
+
+</html>
