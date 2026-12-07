@@ -36,6 +36,7 @@ function renderItems() {
     const filtered = allItems.filter(item => {
         const matchType = activeFilter === 'all' || item.type === activeFilter;
         const matchText = !query ||
+        //php fetch all the items then we filter it by the search input with matching title, location and item code
             item.title.toLowerCase().includes(query) ||
             item.location.toLowerCase().includes(query) ||
             item.item_code.toLowerCase().includes(query);
